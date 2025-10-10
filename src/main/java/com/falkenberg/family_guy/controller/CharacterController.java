@@ -1,5 +1,6 @@
 package com.falkenberg.family_guy.controller;
 
+import com.falkenberg.family_guy.CharacterDto;
 import com.falkenberg.family_guy.service.CharacterService;
 import com.falkenberg.family_guy.entity.Person;
 import org.springframework.http.MediaType;
@@ -13,28 +14,25 @@ import java.util.List;
 @RequestMapping(path = "/v1/character")
 public class CharacterController {
 
-    private final List<Person> personRecordList;
 
     private final CharacterService characterService;
 
-    public CharacterController(List<Person> personRecordList, CharacterService characterService){
-        this.personRecordList=personRecordList;
+    public CharacterController(CharacterService characterService){
         this.characterService=characterService;
     }
 
-
     @PostMapping(path = "/",consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> addCharacter(@RequestBody Person person){
+    public ResponseEntity<Void> addCharacter(@RequestBody CharacterDto person){
         characterService.addCharacter(person);
         return ResponseEntity.created(URI.create("/")).build();
     }
 
     @GetMapping(path = "/", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<Person> getCharacters(){
-        return personRecordList;
+    public List<CharacterDto> getCharacters(){
+        return characterService.getAllCharacters();
     }
 
-    @PutMapping(path = "/{id}",consumes = MediaType.APPLICATION_JSON_VALUE)
+    /**@PutMapping(path = "/{id}",consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> replaceCharacters(int id, @PathVariable Person personRecord){
         Person personRecord1=personRecordList.get(id);
 
@@ -49,5 +47,6 @@ public class CharacterController {
     public ResponseEntity<Void> updateCharacters(Long id, @PathVariable Person personRecord){
         return ResponseEntity.ok().build();
     }
+    **/
 
 }
