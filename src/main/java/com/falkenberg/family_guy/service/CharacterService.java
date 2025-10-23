@@ -3,6 +3,7 @@ package com.falkenberg.family_guy.service;
 import com.falkenberg.family_guy.CharacterDto;
 import com.falkenberg.family_guy.repository.IPeopleRepository;
 import com.falkenberg.family_guy.entity.Person;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -14,6 +15,7 @@ public class CharacterService {
 
     private final IPeopleRepository iPeopleRepository;
 
+    @Autowired
     public CharacterService(IPeopleRepository iPeopleRepository){
         this.iPeopleRepository=iPeopleRepository;
     }

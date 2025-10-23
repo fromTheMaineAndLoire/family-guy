@@ -28,8 +28,8 @@ public class CharacterController {
     }
 
     @GetMapping(path = "/", produces = MediaType.APPLICATION_JSON_VALUE)
-    public List<CharacterDto> getCharacters(){
-        return characterService.getAllCharacters();
+    public ResponseEntity<String> getCharacters(){
+        return ResponseEntity.ok(characterService.getAllCharacters().toString());
     }
 
     /**@PutMapping(path = "/{id}",consumes = MediaType.APPLICATION_JSON_VALUE)
