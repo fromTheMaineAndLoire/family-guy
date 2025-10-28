@@ -5,6 +5,7 @@ import com.falkenberg.family_guy.service.CharacterService;
 import com.falkenberg.family_guy.entity.Person;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -22,12 +23,14 @@ public class CharacterController {
     }
 
     @PostMapping(path = "/",consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAuthority('falkenberg_write')")
     public ResponseEntity<Void> addCharacter(@RequestBody CharacterDto person){
         characterService.addCharacter(person);
         return ResponseEntity.created(URI.create("/")).build();
     }
 
     @GetMapping(path = "/", produces = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAuthority('falkenberg_read')")
     public ResponseEntity<String> getCharacters(){
         return ResponseEntity.ok(characterService.getAllCharacters().toString());
     }
