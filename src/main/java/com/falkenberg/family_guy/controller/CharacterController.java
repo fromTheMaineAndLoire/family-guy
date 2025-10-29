@@ -23,14 +23,14 @@ public class CharacterController {
     }
 
     @PostMapping(path = "/",consumes = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasAuthority('falkenberg_write')")
+    @PreAuthorize("hasAuthority('SCOPE_falkenberg_write')")
     public ResponseEntity<Void> addCharacter(@RequestBody CharacterDto person){
         characterService.addCharacter(person);
         return ResponseEntity.created(URI.create("/")).build();
     }
 
     @GetMapping(path = "/", produces = MediaType.APPLICATION_JSON_VALUE)
-    @PreAuthorize("hasAuthority('falkenberg_read')")
+    @PreAuthorize("hasAuthority('SCOPE_falkenberg_read')")
     public ResponseEntity<String> getCharacters(){
         return ResponseEntity.ok(characterService.getAllCharacters().toString());
     }
